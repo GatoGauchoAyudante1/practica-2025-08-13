@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Países</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f6f8f4;
+            margin: 0;
+            padding: 0;
+        }
+        .container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(137, 19, 19, 0.08);
+            padding: 32px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 24px;
+        }
+        th, td {
+            padding: 12px 16px;
+            text-align: left;
+        }
+        th {
+            background: #1976d2;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background: #f0f4fa;
+        }
+        tr:hover {
+            background: #e3f2fd;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista de Países</h1>
+        <table id="tabla-paises">
+            <thead>
+                <tr>
+                    <th>Nombre</th>
+                    <th>Capital</th>
+                    <th>Población</th>
+                    <th>Idioma oficial</th>
+                    <th>Moneda</th>
+                </tr>
+            </thead>
+            <tbody>
+                <!-- Los países se insertarán aquí -->
+            </tbody>
+        </table>
+    </div>
+
+
+    <script>
+        // Cambia la URL si tu archivo PHP tiene otro nombre o ruta
+        fetch('http://preventa.us.to/test/index.php')
+            .then(response => response.json())
+            .then(data => {
+                const tbody = document.querySelector('#tabla-paises tbody');
+
+                tbody.innerHTML = '';
+
+                data.forEach(pais => {
+                    const tr = document.createElement('tr');
+                    
+                    tr.innerHTML = `
+                        <td>${pais.nombre}</td>
+                        <td>${pais.capital}</td>
+                        <td>${pais.poblacion.toLocaleString()}</td>
+                        <td>${pais.idioma_oficial}</td>
+                        <td>${pais.moneda}</td>
+                    `;
+                    tbody.appendChild(tr);
+                });
+            })
+            .catch(error => {
+                const tbody = document.querySelector('#tabla-paises tbody');
+                tbody.innerHTML = `<tr><td colspan="5">Error al cargar los países.</td></tr>`;
+                console.error('Error:', error);
+            });
+    </script>
+</body>
+</html>

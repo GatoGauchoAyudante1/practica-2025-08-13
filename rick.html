@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Personaje Rick and Morty</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin-top: 40px; }
+        #personaje { margin-bottom: 20px; }
+        img { border-radius: 10px; }
+        button { padding: 10px 20px; font-size: 16px; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="personaje">
+        <!-- Aquí se mostrará la información del personaje -->
+    </div>
+    <button id="otroBtn">Mostrar otro</button>
+    <script>
+        async function obtenerPersonajeAleatorio() {
+            // La API tiene 826 personajes (junio 2024)
+            const id = Math.floor(Math.random() * 826) + 1;
+            const url = `https://rickandmortyapi.com/api/character/${id}`;
+            const resp = await fetch(url);
+            const data = await resp.json();
+            mostrarPersonaje(data);
+        }
+
+        function mostrarPersonaje(p) {
+            document.getElementById('personaje').innerHTML = `
+                <h2>${p.name}</h2>
+                <img src="${p.image}" alt="${p.name}" width="250"><br>
+                <strong>Especie:</strong> ${p.species}<br>
+                <strong>Estado:</strong> ${p.status}<br>
+            `;
+        }
+
+        document.getElementById('otroBtn').onclick = obtenerPersonajeAleatorio;
+
+        // Mostrar un personaje al cargar la página
+        obtenerPersonajeAleatorio();
+    </script>
+</body>
+</html>
